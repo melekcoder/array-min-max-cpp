@@ -1,4 +1,5 @@
-﻿#include <iostream>
+#include <iostream>
+#include <limits>
 using namespace std;
 
 int main() {
@@ -8,9 +9,13 @@ int main() {
         cout << "Dizi boyutunu giriniz: ";
 
         if (!(cin >> a) || a <= 0) {
+            if (cin.eof()) {
+                cout << "\nGiris sonlandi.\n";
+                return 1;
+            }
             cout << "Gecersiz giris! Tekrar deneyin.\n";
             cin.clear();
-            cin.ignore(10000, '\n');
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
         }
         else {
             break;
@@ -25,9 +30,14 @@ int main() {
         cout << i + 1 << ". eleman: ";
 
         while (!(cin >> dizi[i])) {
+            if (cin.eof()) {
+                cout << "\nGiris sonlandi.\n";
+                delete[] dizi;
+                return 1;
+            }
             cout << "Gecersiz giris! Sadece sayi giriniz: ";
             cin.clear();
-            cin.ignore(10000, '\n');
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
         }
     }
 
